@@ -1,5 +1,5 @@
-const CACHE_NAME = 'fp2-byoutore-v88';
-const ASSETS = ['./', './index.html', './manifest.json?v=88', './icon-192.png?v=88', './icon-512.png?v=88'];
+const CACHE_NAME = 'fp2-byoutore-v89';
+const ASSETS = ['./', './index.html', './manifest.json?v=89', './icon-192.png?v=89', './icon-512.png?v=89'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -18,7 +18,18 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req).then((res) => res || caches.match('./index.html')))
+    );
+    return;
+  }
   e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
+    caches.match(req).then((res) => res || fetch(req))
   );
 });
