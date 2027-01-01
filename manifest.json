@@ -1,6 +1,6 @@
 {
-  "name": "FP2級 重要論点 秒トレ",
-  "short_name": "FP2級 秒トレ",
+  "name": "FP2級 重要論点 隙間トレ",
+  "short_name": "FP2級 隙間トレ",
   "description": "FP2級 全6科目・420問（法令基準日：2026年4月1日）ダークモード対応の穴埋め学習アプリ",
   "start_url": "./index.html",
   "display": "standalone",
