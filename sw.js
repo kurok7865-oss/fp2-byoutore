@@ -1,5 +1,5 @@
-const CACHE_NAME = 'fp2-byoutore-v83';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'fp2-byoutore-v84';
+const ASSETS = ['./', './index.html', './manifest.json?v=84', './icon-192.png?v=84', './icon-512.png?v=84'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
