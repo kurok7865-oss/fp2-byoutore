@@ -1078,8 +1078,9 @@
       background: var(--surface-soft);
       border: 1.5px solid #3b4d68;
       border-radius: 12px;
-      padding: 9px 10px;
+      padding: 9px 8px;
       font-size: 0.96rem;
+      white-space: nowrap;
       font-weight: 700;
       color: var(--text-strong);
       background: var(--surface-soft);
@@ -1248,23 +1249,28 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding-top: 10px;
+      padding: 10px 2px 12px;
       border-top: 1px solid var(--border);
     }
 
     .sheet-progress-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: #94a3b8;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      flex-shrink: 0;
+      padding: 0 2px;
     }
 
     .nav-pill-btn {
-      min-height: 40px;
-      padding: 12px 12px;
-      border-radius: 14px;
-      font-size: 14px;
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+      height: 52px;
+      padding: 0 14px;
+      border-radius: 16px;
+      font-size: 15px;
       line-height: 1;
       font-weight: 700;
       font-family: inherit;
@@ -3961,7 +3967,11 @@
       .sheet-meta-label { font-size: 15px !important; }
       .sheet-progress-label { font-size: 14px !important; }
       .nav-pill-btn {
+        flex: 1 !important;
+        min-width: 0 !important;
         height: 52px !important;
+        min-height: 52px !important;
+        padding: 0 14px !important;
         font-size: 15px !important;
         border-radius: 16px !important;
       }
@@ -5807,6 +5817,24 @@
         const choices = shuffleArr(blank.choices);
         const grid = document.getElementById('choicesGrid');
         grid.innerHTML = choices.map(c => `<button class="choice-btn" data-choice="${c.replace(/"/g, '&quot;')}">${c}</button>`).join('');
+      grid.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.style.fontSize = '';
+        btn.style.whiteSpace = 'nowrap';
+        btn.style.paddingLeft = '';
+        btn.style.paddingRight = '';
+        let fs = parseFloat(getComputedStyle(btn).fontSize) || 15.36;
+        if (btn.scrollWidth > btn.clientWidth) {
+          btn.style.paddingLeft = '6px';
+          btn.style.paddingRight = '6px';
+        }
+        while (btn.scrollWidth > btn.clientWidth && fs > 11.5) {
+          fs -= 0.5;
+          btn.style.fontSize = fs + 'px';
+        }
+        if (btn.scrollWidth > btn.clientWidth) {
+          btn.style.whiteSpace = 'normal';
+        }
+      });
         grid.querySelectorAll('.choice-btn').forEach(btn => {
           btn.addEventListener('click', () => handleChoice(btn.dataset.choice, btn));
         });
