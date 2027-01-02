@@ -5951,9 +5951,6 @@
         learned: 'あと少し（あと1回）',
         master: '完璧'
       };
-      if (autoToastMap[qs.status]) {
-        showAutoToast(`自動振り分け：${autoToastMap[qs.status]}`);
-      }
       saveState();
       renderStudy();
       if (state.settings.autoScroll) {
@@ -6410,7 +6407,6 @@
       saveState();
       document.getElementById('hideMasterToggle').classList.toggle('on', !!state.settings.hideMaster);
       renderHome();
-      showToast(state.settings.hideMaster ? '「完璧」の問題を出題から除外します' : '「完璧」の問題も出題します');
     });
     document.getElementById('resetConfirmTrigger').addEventListener('click', () => {
       document.getElementById('resetConfirmBox').classList.remove('hidden');
