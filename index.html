@@ -2586,7 +2586,7 @@
 
     .kpi-value.kpi-value-link {
       align-items: center;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 900;
       line-height: 1.15;
       color: var(--text-strong);
@@ -3884,21 +3884,49 @@
     /* === v91: インストール済みPWA表示時のみ全ページで文字サイズを拡大（学科 v118 準拠） === */
     @media (display-mode: standalone) {
       html { font-size: 19.5px !important; } /* 16px × 1.219（全rem要素に自動反映） */
-      .brand-book-icon { height: 25px; }
-      .brand-wordmark { font-size: 24.5px !important; }
-      .brand-pill { font-size: 12px !important; }
+
+      /* ヘッダー（実技 v152 基準） */
+      .home-v2-header { min-height: 62px !important; }
+      .brand-book-icon { height: 24px !important; }
+      .brand-wordmark { font-size: 24px !important; }
+      .brand-pill { font-size: 12px !important; padding: 3.5px 8px !important; }
+      .exam-date-pill { font-size: 12.5px !important; padding: 7px 13px !important; }
+      .exam-date-pill svg { width: 16px !important; height: 16px !important; }
+
+      /* 下部ナビ（実技 v152 基準） */
+      #homeBottomNav { padding-top: 8px !important; padding-bottom: 4px !important; }
+      #homeBottomNav .home-nav-item { font-size: 12px !important; gap: 3px !important; padding: 6px 2px !important; }
+      #homeBottomNav .home-nav-item svg { width: 24px !important; height: 24px !important; }
+
+      /* #homeView 全体・カード群（実技 v152 基準） */
+      #homeDashboard { gap: 16px !important; padding-bottom: 102px !important; }
+      .v2-card { padding: 18px !important; border-radius: 18px !important; }
       .v2-card-title { font-size: 18.5px !important; }
-      .goal-badge-pill { font-size: 14px !important; }
-      .home-analysis-btn { font-size: 14px !important; }
+      .v2-card-title svg { width: 19px !important; height: 19px !important; }
+      .goal-badge-pill { font-size: 14px !important; padding: 6px 14px !important; }
+      .home-analysis-btn { font-size: 14px !important; padding: 7px 14px !important; }
+      .goal-bar-track { height: 12px !important; }
+      .home-subject-grid { gap: 10px !important; }
       .home-subject-name { font-size: 13px !important; }
+
+      /* 学習スタート カード群（実技 v152 基準） */
       .qs-section-title { font-size: 15px !important; }
+      .qs-list { gap: 16px !important; }
+      .qs-card { padding: 16.5px !important; gap: 16px !important; border-radius: 18px !important; }
+      .qs-icon { width: 52px !important; height: 52px !important; border-radius: 14px !important; }
+      .qs-icon svg { width: 24px !important; height: 24px !important; }
       .qs-title { font-size: 17.5px !important; }
       .qs-desc { font-size: 14px !important; }
+
+      /* 学習状況 */
       .status-bar-row { grid-template-columns: 98px 1fr 50px; }
+      .status-bar-track { height: 5px !important; }
       .status-bar-lbl { font-size: 15.5px !important; }
       .status-bar-count { font-size: 16.5px !important; }
       .radar-head-title { font-size: 17.5px !important; }
       .radar-head-sub { font-size: 13px !important; }
+
+      /* 演習画面・前後ボタン（v105 基準） */
       .status-badge { font-size: 12px !important; }
       .blank-mark { font-size: 11.5px !important; }
       .rating-btn .r-lbl { font-size: 15px !important; }
@@ -3906,13 +3934,48 @@
       .sheet-link-btn { font-size: 16px !important; }
       .sheet-meta-label { font-size: 15px !important; }
       .sheet-progress-label { font-size: 14px !important; }
-      .nav-pill-btn { font-size: 16px !important; }
+      .nav-pill-btn {
+        height: 52px !important;
+        font-size: 15px !important;
+        border-radius: 16px !important;
+      }
+      .sheet-nav-row {
+        padding: 10px 2px 12px !important;
+      }
       #studyDeckName { font-size: 12px !important; }
       .meta-pill-btn { font-size: 12.5px !important; }
       #analyticsModalTitle { font-size: 18.5px !important; }
+
+      /* 学習設定・モーダル・ポップオーバー（実技 v153 統一拡大） */
+      .modal-title { font-size: 18px !important; }
+      .setting-row { font-size: 15px !important; padding: 12px 0 !important; }
+      .settings-popover { font-size: 15.5px !important; }
+      .subview-title { font-size: 19.5px !important; }
+      .subview-sub { font-size: 14.5px !important; }
+
+      /* 学習推移分析モーダル（実技 v153 統一拡大） */
+      .trend-modal-card { font-size: 16px !important; }
+      .trend-modal-head { font-size: 18px !important; }
+      .trend-close-btn { font-size: 18px !important; width: 34px !important; height: 34px !important; }
+      .trend-period-row, .trend-select { font-size: 15.5px !important; }
+      .trend-seg-btn { font-size: 15px !important; }
+      .trend-legend, .trend-legend-item { font-size: 14px !important; }
+      .trend-week-head { font-size: 14.5px !important; }
+      .trend-cell-date, .trend-cell-diff { font-size: 13px !important; }
+      .trend-cell-val { font-size: 15.5px !important; }
+
+      /* カスタム出題・3設定シート（実技 v153 統一拡大） */
+      .custom-count-opt { font-size: 17px !important; }
+      .custom-sheet-label { font-size: 16.5px !important; }
+      .custom-sheet-count { font-size: 14.5px !important; }
+      .custom-sheet-back-btn { font-size: 15.5px !important; }
+      .custom-sheet-row { padding: 14px 16px !important; }
+
+      /* 学習分析モーダル */
+      .an-section-h { font-size: 14.5px !important; }
+      .an-tab { font-size: 15px !important; }
     }
   </style>
-  <link rel="manifest" href="./manifest.json?v=103" />
 </head>
 <body>
   <div class="app-shell">
@@ -7170,15 +7233,6 @@
     // Init
     loadState();
     renderHome();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=103').then((reg) => {
-          reg.update().catch(() => {});
-        }).catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
