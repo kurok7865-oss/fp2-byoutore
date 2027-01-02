@@ -804,6 +804,7 @@
 
     /* Explanation Panel */
     .exp-card {
+      scroll-margin-top: 74px;
       background: var(--surface);
       margin-top: 12px;
       padding: 18px 20px 22px;
@@ -5915,6 +5916,7 @@
         resetQuestionAttempt();
         renderStudy();
         document.getElementById('studyScroll').scrollTop = 0;
+      window.scrollTo(0, 0); if (document.documentElement) document.documentElement.scrollTop = 0;
       }
     }
 
@@ -5925,6 +5927,7 @@
         saveState();
         renderStudy();
         document.getElementById('studyScroll').scrollTop = 0;
+      window.scrollTo(0, 0); if (document.documentElement) document.documentElement.scrollTop = 0;
       } else {
         flushStudyTime();
         openSessionSummaryOrExit(true);
