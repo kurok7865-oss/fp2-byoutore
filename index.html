@@ -4477,6 +4477,15 @@
       #shareModalJsonArea { font-size: 13px !important; }
       #omakaseCountSaveBtn { font-size: 16.5px !important; }
     }
+
+    /* === Exact font-size parity with 学科 (v144 / v74) === */
+    @media (display-mode: standalone) {
+      .v2-rate-text { font-size: 14px !important; }
+      .status-bar-lbl { font-size: 13.5px !important; }
+      .status-bar-count { font-size: 14px !important; }
+      .u-sub-name { font-size: 13.5px; }
+      .u-sub-count { font-size: 12.5px !important; }
+    }
 </style>
 </head>
 <body>
@@ -5908,7 +5917,7 @@
         }).join('');
       requestAnimationFrame(() => {
         const _isSASub = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
-        const _subBaseFs = _isSASub ? 15 : 12.5;
+        const _subBaseFs = _isSASub ? 13.5 : 12.5;
         const _subMinFs = _isSASub ? 11.5 : 9.5;
         homeSubGrid.querySelectorAll('.u-sub-name').forEach(el => {
           el.style.fontSize = '';

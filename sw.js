@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fp2-byoutore-v143';
+const CACHE_NAME = 'fp2-byoutore-v144';
 const ASSETS = ['./', './index.html', './manifest.json?v=103', './icon-192.png?v=103', './icon-512.png?v=103'];
 
 self.addEventListener('install', (e) => {
