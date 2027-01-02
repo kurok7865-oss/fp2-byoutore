@@ -493,12 +493,16 @@
       min-width: 0;
     }
 
+    .q-title-content { min-width: 0; flex: 1; }
     .q-title {
       margin: 0 0 6px;
-      font-size: 1.12rem;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text-strong);
       line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      letter-spacing: -0.02em;
     }
 
     .q-tags {
@@ -1068,13 +1072,16 @@
 
     .choices-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
       margin-bottom: 10px;
     }
 
     .choice-btn {
       min-height: 56px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
       background: var(--surface-soft);
       border: 1.5px solid #3b4d68;
       border-radius: 12px;
@@ -1270,7 +1277,7 @@
       height: 52px;
       padding: 0 14px;
       border-radius: 16px;
-      font-size: 15px;
+      font-size: 17px;
       line-height: 1;
       font-weight: 700;
       font-family: inherit;
@@ -3972,7 +3979,7 @@
         height: 52px !important;
         min-height: 52px !important;
         padding: 0 14px !important;
-        font-size: 15px !important;
+        font-size: 17px !important;
         border-radius: 16px !important;
       }
       .sheet-nav-row {
@@ -4011,6 +4018,371 @@
       .an-section-h { font-size: 14.5px !important; }
       .an-tab { font-size: 15px !important; }
     }
+  
+    /* === v171 UNIFIED SETTINGS POPOVER & 4 MODALS === */
+    .u-pop-badge {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .u-pop-badge.emerald { color: #34d399; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.32); }
+    .u-pop-badge.blue { color: #60a5fa; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.32); }
+    .u-pop-badge.amber { color: #fbbf24; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.32); }
+    .u-pop-badge.slate { color: #cbd5e1; background: rgba(148,163,184,0.14); border: 1px solid rgba(148,163,184,0.28); }
+    #settingsPopover .popover-label {
+      font-feature-settings: "palt" 0;
+      letter-spacing: 0.01em;
+    }
+    @media (display-mode: standalone) {
+      .u-pop-badge { width: 38px !important; height: 38px !important; border-radius: 12px !important; }
+      .u-pop-badge svg { width: 20px !important; height: 20px !important; }
+    }
+    .u-modal-card {
+      border-radius: 24px !important;
+      padding: 20px !important;
+      border: 1px solid rgba(51,65,85,0.8) !important;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65) !important;
+      background: linear-gradient(180deg, #161f33 0%, #0f172a 100%) !important;
+      color: #f1f5f9 !important;
+    }
+    .u-modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .u-modal-head-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .u-modal-badge {
+      width: 40px; height: 40px; border-radius: 13px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .u-modal-badge.emerald { color: #34d399; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.32); }
+    .u-modal-badge.blue { color: #60a5fa; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.32); }
+    .u-modal-badge.amber { color: #fbbf24; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.32); }
+    .u-modal-badge.slate { color: #cbd5e1; background: rgba(148,163,184,0.14); border: 1px solid rgba(148,163,184,0.28); }
+    .u-modal-title { margin: 0; font-size: 16px; font-weight: 800; color: #f8fafc; white-space: nowrap; line-height: 1.25; }
+    .u-modal-sub { margin: 2px 0 0; font-size: 11px; color: #94a3b8; white-space: nowrap; line-height: 1.3; }
+    .u-modal-close {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(30,41,59,0.9); border: 1px solid #334155; color: #cbd5e1; cursor: pointer;
+    }
+    .u-group-label {
+      font-size: 11px; font-weight: 800; color: #94a3b8; letter-spacing: 0.04em;
+      margin: 0 0 6px 2px;
+    }
+    .u-group-box {
+      background: rgba(15,23,42,0.55); border: 1px solid rgba(51,65,85,0.7);
+      border-radius: 16px; padding: 2px 14px; margin-bottom: 14px;
+    }
+    .u-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid rgba(51,65,85,0.45);
+    }
+    .u-row:last-child { border-bottom: none; }
+    .u-row-left { flex: 1; min-width: 0; }
+    .u-row-title { font-size: 13.5px; font-weight: 700; color: #f1f5f9; line-height: 1.35; }
+    .u-row-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; line-height: 1.35; }
+    .u-row-right { flex-shrink: 0; }
+    .u-input {
+      width: 100%; height: 44px; box-sizing: border-box;
+      background: #0b1220; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 12px; padding: 0 12px; font-size: 14.5px; font-family: inherit;
+      color-scheme: dark;
+    }
+    .u-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .u-btn {
+      height: 44px; white-space: nowrap; border-radius: 14px; font-size: 14px; font-weight: 700;
+      font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .u-btn.slate { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .u-btn.primary { border: none; color: #ffffff; }
+    .u-btn-sm { height: 42px; font-size: 13.5px; }
+    .u-share-card {
+      background: rgba(15,23,42,0.6); border: 1px solid rgba(51,65,85,0.72);
+      border-radius: 16px; padding: 13px; margin-bottom: 10px;
+    }
+
+  
+    /* === v172-174 UNIFIED SECTION HEADINGS & SUBJECT CARDS === */
+    .u-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+      margin-bottom: 10px;
+    }
+    .u-sec-head h2 {
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: var(--text-strong);
+      line-height: 1.25;
+    }
+    .u-sec-pill {
+      width: 8px;
+      height: 18px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .u-sec-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-subject-card.u-sub-card {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      padding: 12px !important;
+      text-align: left !important;
+      min-width: 0;
+    }
+    .u-sub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+    .u-sub-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .u-sub-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .u-sub-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      line-height: 1.3;
+    }
+    .u-sub-bar {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(148,163,184,0.18);
+      overflow: hidden;
+    }
+    .u-sub-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+  
+    /* === v175-177 UNIFIED CUSTOM / SELECT / STATS / TAG & THEME SHEETS === */
+    #omakaseInfoIcon {
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 11px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      font-size: 0 !important;
+    }
+    .omakase-row-icon {
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 10px !important;
+      background: rgba(51,65,85,0.45) !important;
+      border: 1px solid rgba(100,116,139,0.4) !important;
+      color: #34d399 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    .omakase-sec-label {
+      display: flex !important;
+      align-items: center !important;
+      gap: 7px !important;
+    }
+    .omakase-sec-label::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 13px;
+      border-radius: 999px;
+      background: linear-gradient(180deg,#34d399,#059669);
+      flex-shrink: 0;
+    }
+    .omakase-group {
+      background: linear-gradient(180deg, rgba(22,31,51,0.94) 0%, rgba(15,23,42,0.96) 100%) !important;
+      border-radius: 18px !important;
+      border: 1px solid rgba(51,65,85,0.75) !important;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.32) !important;
+    }
+    body.light .omakase-group {
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 6px 18px rgba(15,23,42,0.08) !important;
+    }
+    #statsView .subview-title::after,
+    #omakaseTagModal .omakase-head::after,
+    #omakaseThemeModal .omakase-head::after {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg,#34d399,#059669);
+      margin: 6px auto 0;
+    }
+    #statsView .v2-card {
+      border-radius: 20px !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.32) !important;
+    }
+    .custom-sheet-card {
+      border-radius: 20px !important;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35) !important;
+    }
+    .custom-sheet-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      padding: 11px 14px !important;
+    }
+    .custom-sheet-tag-left,
+    .custom-sheet-theme-left {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      flex: 1 !important;
+      min-width: 0 !important;
+    }
+    .u-tag-badge {
+      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .u-theme-badge {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .u-sheet-count-col {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: #94a3b8 !important;
+      background: rgba(51,65,85,0.45);
+      border: 1px solid rgba(71,85,105,0.55);
+      border-radius: 999px;
+      padding: 2px 6px;
+      text-align: center !important;
+      font-variant-numeric: tabular-nums !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    .u-sheet-count-col.tag-col { min-width: 52px !important; }
+    .u-sheet-count-col.theme-col { min-width: 46px !important; }
+    .custom-sheet-theme-left .custom-sheet-label {
+      font-size: 13px !important;
+      letter-spacing: -0.01em !important;
+      flex: 1 !important;
+      min-width: 0 !important;
+    }
+    .u-sel-card {
+      display: flex; align-items: center; gap: 11px;
+    }
+    .u-sel-icon {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+  
+    /* Hide bookmark button, search box, filter tabs, and question list below subjects in 分野学習 */
+    #selectStudyView #subjectsSection ~ * {
+      display: none !important;
+    }
+    #selectStudyView .home-v2-body {
+      padding-bottom: 100px;
+    }
+
+  
+    /* Unify height of goal-badge-pill and home-analysis-btn */
+    .goal-badge-pill,
+    .home-analysis-btn {
+      height: 30px !important;
+      min-height: 30px !important;
+      box-sizing: border-box !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      padding: 0 13px !important;
+      border-radius: 999px !important;
+      white-space: nowrap !important;
+    }
+    @media (display-mode: standalone) {
+      .goal-badge-pill,
+      .home-analysis-btn {
+        height: 34px !important;
+        min-height: 34px !important;
+        padding: 0 14px !important;
+      }
+    }
+
+  
+    /* Common rule: Never wrap info card titles (auto-scale cleanly to 1 line) */
+    .omakase-info-card > div:last-child {
+      min-width: 0 !important;
+      flex: 1 !important;
+    }
+    .omakase-info-title,
+    .cs-info-title {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      font-size: clamp(13px, 3.7vw, 15.5px) !important;
+      letter-spacing: -0.02em !important;
+      line-height: 1.3 !important;
+    }
+    @media (display-mode: standalone) {
+      .omakase-info-title,
+      .cs-info-title {
+        font-size: clamp(13.5px, 3.8vw, 16px) !important;
+        letter-spacing: -0.02em !important;
+      }
+    }
+
+  
+    /* Common rule: No ellipsis truncation on subject cards (auto-fit 1 line) */
+    .home-subject-card.u-sub-card {
+      padding: 11px 10px !important;
+    }
+    .u-sub-name {
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      letter-spacing: -0.015em !important;
+    }
+
   </style>
 </head>
 <body>
@@ -4055,11 +4427,11 @@
         </div>
 
         <div style="padding-top:4px;">
-          <div class="qs-section-title">学習スタート</div>
+          <div class="u-sec-head"><h2><span class="u-sec-pill" style="background:linear-gradient(180deg,#34d399,#059669);"></span><span>学習スタート</span></h2></div>
           <div class="qs-list">
             <button type="button" class="qs-card" id="startFocusBtn">
               <span class="qs-icon teal">
-                <svg class="w-[20px] h-[20px] text-[#1cc997]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M5 7l-2.5 6a3 3 0 005 0L5 7z"></path><path d="M19 7l-2.5 6a3 3 0 005 0L19 7z"></path><path d="M8 21h8"></path></svg>
+                <svg class="w-[20px] h-[20px] text-[#1cc997]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.67 2.55A9.6 9.6 0 0 1 21.02 15.28L17.07 13.85A5.4 5.4 0 0 0 12.94 6.68Z"></path><path d="M19.35 18.17A9.6 9.6 0 0 1 4.65 18.17L7.86 15.47A5.4 5.4 0 0 0 16.14 15.47Z"></path><path d="M2.98 15.28A9.6 9.6 0 0 1 10.33 2.55L11.06 6.68A5.4 5.4 0 0 0 6.93 13.85Z"></path></svg>
               </span>
               <span class="qs-text">
                 <span class="qs-title" style="display:block;">バランス</span>
@@ -4112,7 +4484,7 @@
         </div>
 
         <div id="homeSubjectSection">
-          <div class="qs-section-title" style="font-size:12.5px;color:#cbd5e1;padding:0 2px;margin-bottom:10px;">分野から選ぶ</div>
+          <div class="u-sec-head"><h2><span class="u-sec-pill" style="background:linear-gradient(180deg,#34d399,#059669);"></span><span>分野から選ぶ</span></h2></div>
           <div class="home-subject-grid" id="homeSubjectGrid"></div>
         </div>
         <div class="v2-card hidden" id="homeAnalysisPanel">
@@ -4136,13 +4508,13 @@
     <!-- SELECT STUDY VIEW (選択学習) -->
     <section id="selectStudyView" class="hidden">
       <header class="subview-header">
-        <span class="subview-sub">全600問</span>
+        <span></span>
         <h2 class="subview-title">分野学習</h2>
         <span></span>
       </header>
       <main class="home-v2-body">
         <div id="subjectsSection">
-          <div class="section-title" style="margin-top:0;">科目から選ぶ</div>
+          <div class="u-sec-head" style="margin-top:0;"><h2 style="font-size:16px;"><span class="u-sec-pill" style="background:linear-gradient(180deg,#34d399,#059669);"></span><span>科目から選ぶ</span></h2></div>
           <div class="subject-list" id="subjectList"></div>
         </div>
 
@@ -4217,7 +4589,7 @@
       <div class="omakase-head">カスタム出題</div>
       <div class="omakase-body">
         <div class="omakase-seg" id="omakaseModeTabs">
-          <button type="button" class="omakase-seg-btn active" data-mode="auto">カスタム</button>
+          <button type="button" class="omakase-seg-btn active" data-mode="auto">バランス</button>
           <button type="button" class="omakase-seg-btn" data-mode="review">復習優先</button>
           <button type="button" class="omakase-seg-btn" data-mode="random">ランダム</button>
           <button type="button" class="omakase-seg-btn" data-mode="bookmark">ブックマーク</button>
@@ -4234,7 +4606,7 @@
         <div class="omakase-sec-label">基本設定</div>
         <div class="omakase-group">
           <button type="button" class="omakase-row" id="omakaseOpenCountBtn">
-            <span class="omakase-row-icon">≡</span>
+            <span class="omakase-row-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
             <span class="omakase-row-title">出題数</span>
             <span class="omakase-row-val" id="omakaseCountVal">20問</span>
             <span class="omakase-row-chev">›</span>
@@ -4244,13 +4616,13 @@
         <div class="omakase-sec-label">対象設定</div>
         <div class="omakase-group">
           <button type="button" class="omakase-row" id="omakaseOpenTagsBtn">
-            <span class="omakase-row-icon">☺</span>
+            <span class="omakase-row-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
             <span class="omakase-row-title">学習タグ</span>
             <span class="omakase-row-val" id="omakaseTagsVal">すべて含める</span>
             <span class="omakase-row-chev">›</span>
           </button>
           <button type="button" class="omakase-row" id="omakaseOpenThemesBtn">
-            <span class="omakase-row-icon">▼</span>
+            <span class="omakase-row-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
             <span class="omakase-row-title">出題テーマ</span>
             <span class="omakase-row-val" id="omakaseThemesVal">全テーマ</span>
             <span class="omakase-row-chev">›</span>
@@ -4309,23 +4681,23 @@
     <!-- SHARED 5-TAB BOTTOM NAV (Home / SelectStudy / Stats) -->
     <nav class="home-bottom-nav" id="homeBottomNav" aria-label="メインナビゲーション">
       <button type="button" class="home-nav-item active" data-nav="home">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"></path></svg>
         <span>ホーム</span>
       </button>
       <button type="button" class="home-nav-item" data-nav="auto">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
         <span>カスタム</span>
       </button>
       <button type="button" class="home-nav-item" data-nav="browse">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"></rect><rect x="14" y="4" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
         <span>分野学習</span>
       </button>
       <button type="button" class="home-nav-item" data-nav="analytics">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="14"></line><line x1="12" y1="20" x2="12" y2="8"></line><line x1="18" y1="20" x2="18" y2="4"></line></svg>
         <span>実績</span>
       </button>
       <button type="button" class="home-nav-item" data-nav="settings">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
         <span>設定</span>
       </button>
     </nav>
@@ -4334,28 +4706,40 @@
     <div class="popover-backdrop hidden" id="settingsPopoverBackdrop"></div>
     <div class="settings-popover hidden" id="settingsPopover" role="menu">
       <div class="popover-head">設定メニュー</div>
-      <button type="button" class="popover-item" id="popGoalBtn"><span class="popover-icon teal">📅</span><span class="popover-label">試験日・目標設定</span><span class="popover-chev">›</span></button>
-      <button type="button" class="popover-item" id="popAnalysisBtn"><span class="popover-icon amber">📊</span><span class="popover-label">詳細分析モーダル</span><span class="popover-chev">›</span></button>
+      <button type="button" class="popover-item" id="popGoalBtn"><span class="u-pop-badge emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></span><span class="popover-label">試験日・目標設定</span><span class="popover-chev">›</span></button>
+      <button type="button" class="popover-item" id="popShareBtn"><span class="u-pop-badge blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span class="popover-label">履歴の共有・復元</span><span class="popover-chev">›</span></button>
+      <button type="button" class="popover-item" id="popAnalysisBtn"><span class="u-pop-badge amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="popover-label">学習データの分析</span><span class="popover-chev">›</span></button>
       <div class="popover-divider"></div>
-      <button type="button" class="popover-item" id="popSettingsBtn"><span class="popover-icon slate">⚙️</span><span class="popover-label">学習設定・履歴リセット</span><span class="popover-chev">›</span></button>
+      <button type="button" class="popover-item" id="popSettingsBtn"><span class="u-pop-badge slate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span class="popover-label">学習・履歴リセット</span><span class="popover-chev">›</span></button>
     </div>
 
     <!-- EXAM DATE / DAILY GOAL MODAL -->
     <div class="modal-backdrop hidden" id="goalModal">
-      <div class="modal-card">
-        <h3 class="modal-title">📅 試験日を設定</h3>
-        <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-          <label for="examDateInput" style="font-size:0.86rem;font-weight:700;color:var(--text);">試験日（任意）</label>
-          <input type="date" id="examDateInput" style="background:var(--bg);color:var(--text-strong);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:0.95rem;font-family:inherit;">
+      <div class="modal-card u-modal-card" style="max-width:360px;width:calc(100% - 28px);">
+        <div class="u-modal-head">
+          <div class="u-modal-head-left">
+            <span class="u-modal-badge emerald"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></span>
+            <div>
+              <h3 class="u-modal-title">試験日・目標設定</h3>
+              <p class="u-modal-sub">残り日数から目標を自動計算</p>
+            </div>
+          </div>
+          <button type="button" class="u-modal-close" id="goalCloseX" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
-        <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-          <label for="dailyGoalInput" style="font-size:0.86rem;font-weight:700;color:var(--text);">1日の目標問題数（試験日未設定時）</label>
-          <input type="number" id="dailyGoalInput" min="1" max="600" value="50" style="background:var(--bg);color:var(--text-strong);border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-size:0.95rem;font-family:inherit;">
-          <div style="font-size:0.76rem;color:#34dfb0;font-weight:700;">※試験日を設定すると「残り未習得問数 ÷ 残り日数」で自動逆算されます</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="examDateInput" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:6px;">試験日（任意）</label>
+            <input type="date" id="examDateInput" class="u-input">
+          </div>
+          <div>
+            <label for="dailyGoalInput" style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:6px;">1日の目標問題数（試験日未設定時）</label>
+            <input type="number" id="dailyGoalInput" min="1" max="600" value="50" class="u-input">
+            <div style="font-size:11.5px;color:#34dfb0;font-weight:600;margin-top:6px;line-height:1.4;">※試験日を設定すると「残り未習得問数 ÷ 残り日数」で自動逆算されます</div>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:12px;">
-          <button type="button" class="btn-sm cancel" id="goalCancelBtn" style="flex:1;">キャンセル</button>
-          <button type="button" class="btn-sm save" id="goalSaveBtn" style="flex:1;">保存</button>
+        <div class="u-btn-row">
+          <button type="button" class="u-btn slate" id="goalCancelBtn">キャンセル</button>
+          <button type="button" class="u-btn primary" id="goalSaveBtn" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%);">保存</button>
         </div>
       </div>
     </div>
@@ -4518,29 +4902,94 @@
 
     <!-- SETTINGS MODAL -->
     <div class="modal-backdrop hidden" id="settingsModal">
-      <div class="modal-card">
-        <h3 class="modal-title">学習設定</h3>
-        <div class="setting-row">
-          <span>回答後に解説へ自動スクロール</span>
-          <button class="toggle-btn on" id="autoScrollToggle" aria-label="自動スクロール切替"></button>
+      <div class="modal-card u-modal-card" style="max-width:360px;width:calc(100% - 28px);">
+        <div class="u-modal-head">
+          <div class="u-modal-head-left">
+            <span class="u-modal-badge slate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+            <div>
+              <h3 class="u-modal-title">学習・履歴リセット</h3>
+              <p class="u-modal-sub">出題動作とデータリセットを管理</p>
+            </div>
+          </div>
+          <button type="button" class="u-modal-close" id="settingsCloseX" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
-        <div class="setting-row">
-          <span>「完璧」の問題は出さない</span>
-          <button class="toggle-btn" id="hideMasterToggle" aria-label="完璧を非表示切替"></button>
-        </div>
-        <div class="setting-row" style="border-bottom:none;">
-          <span>学習データ（進捗・メモ）</span>
-          <button class="btn-danger" id="resetConfirmTrigger" style="white-space:nowrap;flex-shrink:0;">リセット</button>
-        </div>
-        <div id="resetConfirmBox" class="hidden" style="background:#fef2f2;padding:10px;border-radius:10px;margin-top:6px;font-size:0.82rem;color:#991b1b;">
-          すべての習熟度・ブックマーク・メモを初期化します。よろしいですか？
-          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
-            <button class="btn-sm cancel" id="resetCancelBtn">やめる</button>
-            <button class="btn-sm" style="background:#dc2626;color:#fff;" id="resetDoBtn">初期化する</button>
+        <div class="u-group-label">表示・出題</div>
+        <div class="u-group-box">
+          <div class="u-row">
+            <div class="u-row-left">
+              <div class="u-row-title">解説へ自動スクロール</div>
+            </div>
+            <div class="u-row-right">
+              <button class="toggle-btn on" id="autoScrollToggle" aria-label="自動スクロール切替"></button>
+            </div>
+          </div>
+          <div class="u-row">
+            <div class="u-row-left">
+              <div class="u-row-title">「完璧」の問題を除外</div>
+            </div>
+            <div class="u-row-right">
+              <button class="toggle-btn" id="hideMasterToggle" aria-label="完璧を非表示切替"></button>
+            </div>
           </div>
         </div>
-        <div class="modal-actions">
-          <button class="btn-close" id="closeSettingsBtn">閉じる</button>
+        <div class="u-group-label">データ管理</div>
+        <div class="u-group-box">
+          <div class="u-row">
+            <div class="u-row-left">
+              <div class="u-row-title">問題だけ未回答に戻す</div>
+              <div class="u-row-sub">学習記録・実績は保持</div>
+            </div>
+            <div class="u-row-right">
+              <button id="resetAnswersTrigger" type="button" style="white-space:nowrap;flex-shrink:0;color:#fcd34d;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;">リセット</button>
+            </div>
+          </div>
+          <div class="u-row">
+            <div class="u-row-left">
+              <div class="u-row-title">学習データを全消去</div>
+              <div class="u-row-sub">進捗・メモ・解答を消去</div>
+            </div>
+            <div class="u-row-right">
+              <button id="resetConfirmTrigger" type="button" style="white-space:nowrap;flex-shrink:0;color:#fda4af;background:rgba(244,63,94,0.16);border:1px solid rgba(244,63,94,0.4);border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;">リセット</button>
+            </div>
+          </div>
+        </div>
+        <div id="resetConfirmBox" class="hidden" style="background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.38);padding:11px 12px;border-radius:12px;margin-bottom:10px;font-size:12px;color:#fecdd3;line-height:1.45;">
+          すべての習熟度・ブックマーク・メモを初期化します。よろしいですか？
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+            <button class="u-btn slate" style="height:36px;padding:0 14px;font-size:12.5px;border-radius:10px;" id="resetCancelBtn" type="button">やめる</button>
+            <button class="u-btn primary" style="height:36px;padding:0 14px;font-size:12.5px;border-radius:10px;background:linear-gradient(135deg,#f43f5e 0%,#e11d48 100%);" id="resetDoBtn" type="button">初期化する</button>
+          </div>
+        </div>
+        <button class="u-btn primary" id="closeSettingsBtn" type="button" style="width:100%;background:linear-gradient(135deg, #10b981 0%, #059669 100%);">閉じる</button>
+      </div>
+    </div>
+
+    <!-- RESET ANSWERS ONLY MODAL -->
+    <div class="modal-backdrop hidden" id="resetAnswersModal" style="z-index:260;">
+      <div class="modal-card" style="max-width:340px;width:calc(100% - 28px);border-radius:24px;padding:20px;background:linear-gradient(180deg, #161f33 0%, #0f172a 100%);border:1px solid rgba(51,65,85,0.8);box-shadow:0 24px 60px rgba(0,0,0,0.65);color:#f1f5f9;">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:16px;">
+          <div style="width:48px;height:48px;border-radius:16px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);display:flex;align-items:center;justify-content:center;color:#fcd34d;margin-bottom:12px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;line-height:1.3;color:#f8fafc;">問題だけ未回答に戻す</h3>
+          <p style="margin:6px 0 0;font-size:12.5px;color:#94a3b8;line-height:1.45;">実績や学習記録は消えずに残ります</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">
+          <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.32);border-radius:14px;padding:11px 13px;text-align:left;">
+            <div style="font-size:12px;font-weight:800;color:#fcd34d;margin-bottom:3px;">未回答に戻るもの</div>
+            <div style="font-size:12px;color:#fde68a;line-height:1.45;">回答状態・正誤表示・選択肢の並び順キャッシュ</div>
+          </div>
+          <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.32);border-radius:14px;padding:11px 13px;text-align:left;">
+            <div style="font-size:12px;font-weight:800;color:#6ee7b7;margin-bottom:3px;">そのまま残るもの</div>
+            <div style="font-size:12px;color:#a7f3d0;line-height:1.45;">学習時間・実績グラフ・復習マーク・理解度・メモ・出題履歴</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button id="resetAnswersCancelBtn" style="height:44px;white-space:nowrap;border-radius:14px;font-size:14px;font-weight:700;font-family:inherit;background:#1e293b;color:#e2e8f0;border:1px solid #475569;cursor:pointer;">キャンセル</button>
+          <button id="resetAnswersDoBtn" style="height:44px;white-space:nowrap;border-radius:14px;font-size:14px;font-weight:800;font-family:inherit;background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%);color:#ffffff;border:none;cursor:pointer;box-shadow:0 4px 12px rgba(245,158,11,0.35);">未回答に戻す</button>
         </div>
       </div>
     </div>
@@ -4576,13 +5025,59 @@
     </div>
 
     <!-- ANALYTICS & SHARE MODAL -->
+    <!-- SHARE / RESTORE HISTORY MODAL -->
+    <div class="modal-backdrop hidden" id="shareHistoryModal" style="z-index:240;">
+      <div class="modal-card u-modal-card" style="max-width:380px;width:calc(100% - 28px);">
+        <div class="u-modal-head">
+          <div class="u-modal-head-left">
+            <span class="u-modal-badge blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+            <div>
+              <h3 class="u-modal-title">履歴の共有・復元</h3>
+              <p class="u-modal-sub">端末間の引き継ぎ・バックアップ</p>
+            </div>
+          </div>
+          <button type="button" class="u-modal-close" id="shareModalCloseX" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="u-share-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-size:13px;font-weight:800;color:#f1f5f9;">Googleドライブ自動保存</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">クラウド連携は現在オフです</div>
+          </div>
+          <span style="white-space:nowrap;flex-shrink:0;font-size:11px;font-weight:700;color:#cbd5e1;background:rgba(148,163,184,0.16);border:1px solid rgba(148,163,184,0.32);padding:4px 9px;border-radius:999px;">未連携</span>
+        </div>
+        <div class="u-share-card">
+          <div style="font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:8px;">引き継ぎデータ（書き出し）</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="u-btn u-btn-sm slate" id="shareCopyCodeBtn">コードをコピー</button>
+            <button type="button" class="u-btn u-btn-sm slate" id="shareSaveJsonBtn">JSON保存</button>
+          </div>
+        </div>
+        <div class="u-share-card" style="margin-bottom:0;">
+          <div style="font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:8px;">引き継ぎデータ（読み込み）</div>
+          <textarea id="shareModalJsonArea" placeholder="FP2秒トレ 共有用JSONを貼り付けてください" style="width:100%;height:74px;box-sizing:border-box;background:#0b1220;color:#f1f5f9;border:1px solid #334155;border-radius:12px;padding:8px 10px;font-size:12px;font-family:inherit;resize:none;margin-bottom:8px;"></textarea>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <label class="u-btn u-btn-sm slate" style="cursor:pointer;">JSON読込<input type="file" id="shareModalFileInput" accept=".json,application/json" style="display:none;"></label>
+            <button type="button" class="u-btn u-btn-sm primary" id="shareImportBtn" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%);">データ復元</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+          <button type="button" class="u-btn u-btn-sm slate" id="shareClearBtn">クリア</button>
+          <button type="button" class="u-btn u-btn-sm primary" id="shareCloseBtn" style="background:linear-gradient(135deg, #10b981 0%, #059669 100%);">閉じる</button>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-backdrop hidden" id="analyticsModal">
-      <div class="analytics-modal-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-          <h3 class="modal-title" id="analyticsModalTitle" style="margin:0;display:inline-flex;align-items:center;gap:7px;font-size:15.5px;font-weight:800;white-space:nowrap;letter-spacing:-0.01em;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34dfb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2" fill="#34dfb0" stroke="none"/></svg><span>学習分析</span></h3>
-          <button class="icon-btn" id="closeAnalyticsBtn" aria-label="閉じる" style="width:34px;height:34px;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+      <div class="analytics-modal-card u-modal-card" style="max-width:420px;width:calc(100% - 28px);">
+        <div class="u-modal-head">
+          <div class="u-modal-head-left">
+            <span class="u-modal-badge amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+            <div>
+              <h3 class="u-modal-title" id="analyticsModalTitle">学習データの分析</h3>
+              <p class="u-modal-sub">正答率・分野別バランス</p>
+            </div>
+          </div>
+          <button type="button" class="u-modal-close" id="closeAnalyticsBtn" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
         <div class="an-tabs hidden">
           <button class="an-tab active" data-antab="analysis">学習分析</button>
@@ -4675,6 +5170,11 @@
       deck: [],       // array of question ids
       deckName: '',
       deckIndex: 0,
+      randomDeck: [],
+      bookmarkDeck: [],
+      recentIds: [],
+      questionOrder: [],
+      activeBucketIds: [],
       currentBlankIdx: 0,
       answers: {},    // blankIdx -> { selected, correct }
       isComplete: false
@@ -4688,6 +5188,10 @@
           if (parsed.progress) state.progress = parsed.progress;
           if (Array.isArray(parsed.history)) state.history = parsed.history;
           if (parsed.settings) state.settings = Object.assign(state.settings, parsed.settings);
+          if (Array.isArray(parsed.randomDeck)) state.randomDeck = parsed.randomDeck;
+          if (Array.isArray(parsed.bookmarkDeck)) state.bookmarkDeck = parsed.bookmarkDeck;
+          if (Array.isArray(parsed.recentIds)) state.recentIds = parsed.recentIds;
+          if (Array.isArray(parsed.questionOrder)) state.questionOrder = parsed.questionOrder;
         }
       } catch (e) {}
     }
@@ -4697,7 +5201,11 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           progress: state.progress,
           history: state.history,
-          settings: state.settings
+          settings: state.settings,
+          randomDeck: Array.isArray(state.randomDeck) ? state.randomDeck : [],
+          bookmarkDeck: Array.isArray(state.bookmarkDeck) ? state.bookmarkDeck : [],
+          recentIds: Array.isArray(state.recentIds) ? state.recentIds.slice(-200) : [],
+          questionOrder: Array.isArray(state.questionOrder) ? state.questionOrder : []
         }));
       } catch (e) {}
     }
@@ -5233,16 +5741,49 @@
           re: '不動産',
           inh: '相続・事業承継'
         };
+        const subMetaMap = {
+          life: { color: '#34d399', bg: 'rgba(52,211,153,0.15)', border: 'rgba(52,211,153,0.34)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>' },
+          risk: { color: '#fb7185', bg: 'rgba(251,113,133,0.15)', border: 'rgba(251,113,133,0.34)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>' },
+          fin:  { color: '#38bdf8', bg: 'rgba(56,189,248,0.15)', border: 'rgba(56,189,248,0.34)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' },
+          tax:  { color: '#fbbf24', bg: 'rgba(251,191,36,0.15)', border: 'rgba(251,191,36,0.34)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>' },
+          re:   { color: '#a78bfa', bg: 'rgba(167,139,250,0.15)', border: 'rgba(167,139,250,0.34)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>' },
+          inh:  { color: '#2dd4bf', bg: 'rgba(45,212,191,0.15)', border: 'rgba(45,212,191,0.34)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/><path d="M17 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/><path d="M8 21h8"/></svg>' }
+        };
         homeSubGrid.innerHTML = SUBJECTS.map(sub => {
-          const totalSub = QUESTIONS.filter(q => q.subject === sub.id).length;
+          const qsInSub = QUESTIONS.filter(q => q.subject === sub.id);
+          const totalSub = qsInSub.length;
+          const doneSub = qsInSub.filter(q => {
+            const st = getQState(q.id);
+            return (st.attempts || 0) > 0 || (st.status && st.status !== 'none');
+          }).length;
+          const pct = totalSub ? Math.round((doneSub / totalSub) * 100) : 0;
           const label = shortNameMap[sub.id] || sub.name;
+          const m = subMetaMap[sub.id] || { color: sub.color || '#38bdf8', bg: 'rgba(56,189,248,0.15)', border: 'rgba(56,189,248,0.34)', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' };
           return `
-            <button type="button" class="home-subject-card" data-home-sub="${sub.id}">
-              <span class="home-subject-name">${label}</span>
-              <span class="home-subject-count">${totalSub}問</span>
-            </button>
-          `;
+            <button type="button" class="home-subject-card u-sub-card" data-home-sub="${sub.id}">
+              <div class="u-sub-top">
+                <span class="u-sub-icon" style="color:${m.color};background:${m.bg};border:1px solid ${m.border};">${m.icon}</span>
+                <span class="u-sub-count">${totalSub}問</span>
+              </div>
+              <span class="u-sub-name">${label}</span>
+              <div class="u-sub-bar"><span style="width:${pct}%;background:${m.color};"></span></div>
+            </button>`;
         }).join('');
+      requestAnimationFrame(() => {
+        homeSubGrid.querySelectorAll('.u-sub-name').forEach(el => {
+          el.style.fontSize = '';
+          el.style.letterSpacing = '';
+          let fs = 12.5;
+          el.style.fontSize = fs + 'px';
+          if (el.scrollWidth > el.clientWidth) {
+            el.style.letterSpacing = '-0.03em';
+          }
+          while (el.scrollWidth > el.clientWidth && fs > 9.5) {
+            fs -= 0.4;
+            el.style.fontSize = fs.toFixed(1) + 'px';
+          }
+        });
+      });
         homeSubGrid.querySelectorAll('.home-subject-card').forEach(btn => {
           btn.addEventListener('click', () => {
             const subId = btn.dataset.homeSub;
@@ -5384,6 +5925,7 @@
         lastDeckStarter = () => startDeck(shuffleBalancedBySubject(savedIds), savedName, 0, lastDeckStarter);
       }
       state.deck = ids;
+      state.activeBucketIds = ids.slice();
       state.deckName = name;
       state.deckIndex = startIndex;
       resetQuestionAttempt();
@@ -5472,6 +6014,171 @@
         [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
+    }
+
+    function recordRecentId(qId) {
+      if (!qId) return;
+      if (!Array.isArray(state.recentIds)) state.recentIds = [];
+      state.recentIds = state.recentIds.filter(id => id !== qId);
+      state.recentIds.push(qId);
+      if (state.recentIds.length > 200) state.recentIds = state.recentIds.slice(-200);
+    }
+
+    function drawFromPersistentDeck(deckKey, poolIds, count) {
+      const poolSet = new Set(poolIds);
+      const uniquePool = Array.from(poolSet);
+      if (uniquePool.length === 0) return [];
+      const target = Math.min(Math.max(1, count || 20), uniquePool.length);
+
+      let deck = Array.isArray(state[deckKey])
+        ? state[deckKey].filter(id => poolSet.has(id))
+        : [];
+      // Deduplicate while preserving order
+      const seenDeck = new Set();
+      deck = deck.filter(id => {
+        if (seenDeck.has(id)) return false;
+        seenDeck.add(id);
+        return true;
+      });
+      if (deck.length === 0) {
+        deck = shuffleArr(uniquePool);
+      }
+
+      const picked = [];
+      const pickedSet = new Set();
+
+      while (picked.length < target && deck.length > 0) {
+        const id = deck.shift();
+        if (!pickedSet.has(id)) {
+          picked.push(id);
+          pickedSet.add(id);
+        }
+      }
+
+      if (picked.length < target) {
+        let newCycle = shuffleArr(uniquePool);
+        const remainingCycle = [];
+        for (const id of newCycle) {
+          if (picked.length < target && !pickedSet.has(id)) {
+            picked.push(id);
+            pickedSet.add(id);
+          } else {
+            remainingCycle.push(id);
+          }
+        }
+        deck = remainingCycle;
+      }
+
+      state[deckKey] = deck;
+      saveState();
+      return picked;
+    }
+
+    function pickBalancedDeck(count) {
+      const hideMaster = !!(state.settings && state.settings.hideMaster);
+      const allEligible = QUESTIONS
+        .filter(q => !(hideMaster && getQState(q.id).status === 'master'))
+        .map(q => q.id);
+      if (allEligible.length === 0) return [];
+
+      const unseenIds = [];
+      const reviewIds = [];
+      const unsureIds = [];
+      const otherIds = [];
+      for (const id of allEligible) {
+        const s = getQState(id).status;
+        if (s === 'none') unseenIds.push(id);
+        else if (s === 'review') reviewIds.push(id);
+        else if (s === 'unsure') unsureIds.push(id);
+        else otherIds.push(id);
+      }
+
+      const primaryCount = unseenIds.length + reviewIds.length + unsureIds.length;
+      const totalPoolCount = primaryCount > 0 ? primaryCount : allEligible.length;
+      const useCooldown = totalPoolCount > 50;
+      const recentList = Array.isArray(state.recentIds) ? state.recentIds.slice(-50) : [];
+      const recentSet = new Set(useCooldown ? recentList : []);
+
+      const splitAndShuffle = (ids) => {
+        const fresh = shuffleArr(ids.filter(id => !recentSet.has(id)));
+        const stale = shuffleArr(ids.filter(id => recentSet.has(id)));
+        return fresh.concat(stale);
+      };
+
+      const nTarget = Math.min(Math.max(1, count || 20), allEligible.length);
+      const nUnseen = Math.round(nTarget * 0.70);
+      const nReview = Math.round(nTarget * 0.20);
+      const nUnsure = Math.max(0, nTarget - nUnseen - nReview);
+
+      const picked = [];
+      const pickedSet = new Set();
+
+      const take = (pool, need) => {
+        let taken = 0;
+        for (const id of splitAndShuffle(pool)) {
+          if (taken >= need || picked.length >= nTarget) break;
+          if (!pickedSet.has(id)) {
+            picked.push(id);
+            pickedSet.add(id);
+            taken++;
+          }
+        }
+      };
+
+      if (primaryCount > 0) {
+        take(unseenIds, nUnseen);
+        take(reviewIds, nReview);
+        take(unsureIds, nUnsure);
+        // Refill shortages prioritizing non-recent from other categories, then recent
+        if (picked.length < nTarget) {
+          const restFresh = [];
+          const restStale = [];
+          for (const id of shuffleArr(unseenIds.concat(reviewIds, unsureIds, otherIds))) {
+            if (pickedSet.has(id)) continue;
+            if (recentSet.has(id)) restStale.push(id);
+            else restFresh.push(id);
+          }
+          for (const id of restFresh.concat(restStale)) {
+            if (picked.length >= nTarget) break;
+            if (!pickedSet.has(id)) {
+              picked.push(id);
+              pickedSet.add(id);
+            }
+          }
+        }
+      } else {
+        take(allEligible, nTarget);
+      }
+
+      return shuffleBalancedBySubject(picked);
+    }
+
+    function pickReviewDeck(count) {
+      const reviewIds = QUESTIONS.filter(q => {
+        const s = getQState(q.id).status;
+        return s === 'review' || s === 'unsure';
+      }).map(q => q.id);
+      if (reviewIds.length === 0) return [];
+
+      const nTarget = Math.min(Math.max(1, count || 20), reviewIds.length);
+      if (reviewIds.length > 50) {
+        const recentSet = new Set((Array.isArray(state.recentIds) ? state.recentIds.slice(-50) : []));
+        const fresh = shuffleArr(reviewIds.filter(id => !recentSet.has(id)));
+        if (fresh.length >= nTarget) {
+          return shuffleBalancedBySubject(fresh.slice(0, nTarget));
+        }
+        // Exhausted fresh review items: take all fresh first, then oldest recent (outside last 50 impossible)
+        if (fresh.length > 0) {
+          return shuffleBalancedBySubject(fresh);
+        }
+        const recentArr = Array.isArray(state.recentIds) ? state.recentIds : [];
+        const reviewSet = new Set(reviewIds);
+        const oldestRecent = recentArr.filter(id => reviewSet.has(id));
+        const seen = new Set(oldestRecent);
+        const unrecorded = shuffleArr(reviewIds.filter(id => !seen.has(id)));
+        return shuffleBalancedBySubject(unrecorded.concat(oldestRecent).slice(0, nTarget));
+      }
+      return shuffleBalancedBySubject(shuffleArr(reviewIds).slice(0, nTarget));
     }
 
     function getCurrentQuestion() {
@@ -5721,7 +6428,20 @@
       document.getElementById('qDeckProgressFill').style.width = `${deckPct}%`;
       document.getElementById('qDeckProgressCurr').textContent = String(deckCurr);
       document.getElementById('qDeckProgressTotal').textContent = String(state.deck.length);
-      document.getElementById('qTitle').textContent = q.title;
+      const _qTitleEl = document.getElementById('qTitle');
+      _qTitleEl.textContent = q.title;
+      _qTitleEl.style.fontSize = '';
+      _qTitleEl.style.letterSpacing = '';
+      requestAnimationFrame(() => {
+        let _qfs = 16;
+        if (_qTitleEl.scrollWidth > _qTitleEl.clientWidth) {
+          _qTitleEl.style.letterSpacing = '-0.03em';
+        }
+        while (_qTitleEl.scrollWidth > _qTitleEl.clientWidth && _qfs > 10.5) {
+          _qfs = Math.round((_qfs - 0.4) * 10) / 10;
+          _qTitleEl.style.fontSize = _qfs + 'px';
+        }
+      });
       document.getElementById('qAccentBar').style.background = meta.color;
       document.getElementById('qTags').innerHTML = q.tags.map(t => {
         const safe = String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -5822,17 +6542,20 @@
         btn.style.whiteSpace = 'nowrap';
         btn.style.paddingLeft = '';
         btn.style.paddingRight = '';
+        btn.style.letterSpacing = '';
         let fs = parseFloat(getComputedStyle(btn).fontSize) || 15.36;
         if (btn.scrollWidth > btn.clientWidth) {
-          btn.style.paddingLeft = '6px';
-          btn.style.paddingRight = '6px';
+          btn.style.paddingLeft = '5px';
+          btn.style.paddingRight = '5px';
+          btn.style.letterSpacing = '-0.02em';
         }
-        while (btn.scrollWidth > btn.clientWidth && fs > 11.5) {
+        while (btn.scrollWidth > btn.clientWidth && fs > 10) {
           fs -= 0.5;
           btn.style.fontSize = fs + 'px';
         }
         if (btn.scrollWidth > btn.clientWidth) {
           btn.style.whiteSpace = 'normal';
+          btn.style.lineHeight = '1.22';
         }
       });
         grid.querySelectorAll('.choice-btn').forEach(btn => {
@@ -5924,6 +6647,7 @@
       qs.attempts = (qs.attempts || 0) + 1;
       if (allCorrect) qs.corrects = (qs.corrects || 0) + 1;
       qs.lastAt = now;
+      recordRecentId(q.id);
       state.history.unshift({
         qId: q.id,
         subject: q.subject,
@@ -6161,30 +6885,22 @@
 
     // ================= EVENT BINDINGS =================
     document.getElementById('startFocusBtn').addEventListener('click', () => {
-      const targets = QUESTIONS.filter(q => {
-        const s = getQState(q.id).status;
-        return s === 'review' || s === 'unsure' || s === 'none';
-      }).map(q => q.id);
-      const fallback = QUESTIONS.filter(q => !(state.settings.hideMaster && getQState(q.id).status === 'master')).map(q => q.id);
-      const deck = targets.length ? targets : fallback;
-      if (deck.length === 0) {
+      const picked = pickBalancedDeck(loadOmakasePrefs().count);
+      if (picked.length === 0) {
         showToast('「完璧」以外の問題がありません（設定で表示できます）');
         return;
       }
-      startDeck(shuffleBalancedBySubject(deck).slice(0, loadOmakasePrefs().count), 'バランス', 0, () => document.getElementById('startFocusBtn').click());
+      startDeck(picked, 'バランス', 0, () => document.getElementById('startFocusBtn').click());
     });
 
     document.getElementById('startReviewOnlyBtn').addEventListener('click', () => {
-      const reviewIds = QUESTIONS.filter(q => {
-        const s = getQState(q.id).status;
-        return s === 'review' || s === 'unsure';
-      }).map(q => q.id);
-      if (reviewIds.length === 0) {
+      const picked = pickReviewDeck(loadOmakasePrefs().count);
+      if (picked.length === 0) {
         showToast('要復習・まだまだの問題はありません。バランスを開始します');
         document.getElementById('startFocusBtn').click();
         return;
       }
-      startDeck(shuffleBalancedBySubject(reviewIds).slice(0, loadOmakasePrefs().count), '復習優先', 0, () => document.getElementById('startReviewOnlyBtn').click());
+      startDeck(picked, '復習優先', 0, () => document.getElementById('startReviewOnlyBtn').click());
     });
 
     const _examBtnStudy = document.getElementById('examDateBtnStudy');
@@ -6263,17 +6979,18 @@
         return;
       }
       const qCount = loadOmakasePrefs().count;
-      const ids = shuffleBalancedBySubject(pool).slice(0, qCount);
+      const ids = drawFromPersistentDeck('randomDeck', pool, qCount);
       startDeck(ids, 'ランダム', 0, () => document.getElementById('startRandomBtn').click());
     });
 
     document.getElementById('startBookmarkHomeBtn').addEventListener('click', () => {
-      const ids = QUESTIONS.filter(q => getQState(q.id).bookmarked && !(state.settings.hideMaster && getQState(q.id).status === 'master')).map(q => q.id);
-      if (ids.length === 0) {
+      const pool = QUESTIONS.filter(q => getQState(q.id).bookmarked && !(state.settings.hideMaster && getQState(q.id).status === 'master')).map(q => q.id);
+      if (pool.length === 0) {
         showToast('ブックマークされた問題はまだありません');
         return;
       }
-      startDeck(shuffleBalancedBySubject(ids).slice(0, loadOmakasePrefs().count), 'ブックマーク問題', 0, () => document.getElementById('startBookmarkHomeBtn').click());
+      const ids = drawFromPersistentDeck('bookmarkDeck', pool, loadOmakasePrefs().count);
+      startDeck(ids, 'ブックマーク問題', 0, () => document.getElementById('startBookmarkHomeBtn').click());
     });
 
     document.getElementById('startBookmarkBtn').addEventListener('click', () => {
@@ -6420,6 +7137,47 @@
       saveState();
       closeSettings();
       showToast('学習データをリセットしました');
+      if (!document.getElementById('studyView').classList.contains('hidden')) {
+        resetQuestionAttempt();
+        renderStudy();
+      } else {
+        renderHome();
+      }
+    });
+
+    // 問題だけ未回答に戻す（学習記録・実績・理解度・ブックマーク・メモは保持）
+    const _resetAnsTrigger = document.getElementById('resetAnswersTrigger');
+    const _resetAnsModal = document.getElementById('resetAnswersModal');
+    const _resetAnsCancel = document.getElementById('resetAnswersCancelBtn');
+    const _resetAnsDo = document.getElementById('resetAnswersDoBtn');
+    function openResetAnswersModal() {
+      if (_resetAnsModal) _resetAnsModal.classList.remove('hidden');
+    }
+    function closeResetAnswersModal() {
+      if (_resetAnsModal) _resetAnsModal.classList.add('hidden');
+    }
+    if (_resetAnsTrigger) _resetAnsTrigger.addEventListener('click', () => {
+      closeSettings();
+      openResetAnswersModal();
+    });
+    if (_resetAnsCancel) _resetAnsCancel.addEventListener('click', closeResetAnswersModal);
+    if (_resetAnsModal) _resetAnsModal.addEventListener('click', (e) => {
+      if (e.target.id === 'resetAnswersModal') closeResetAnswersModal();
+    });
+    if (_resetAnsDo) _resetAnsDo.addEventListener('click', () => {
+      state.answers = {};
+      state.currentBlankIdx = 0;
+      state.isComplete = false;
+      if (state.choiceOrderCache) state.choiceOrderCache = {};
+      if ('optionMemos' in state) state.optionMemos = {};
+      if ('mockAnswers' in state) state.mockAnswers = {};
+      if ('sessionAnswers' in state) state.sessionAnswers = {};
+      if ('shuffleOrders' in state) state.shuffleOrders = {};
+      // progress / history / recentIds / randomDeck / bookmarkDeck / dailyLog / studyLog は保持
+      saveState();
+      if (typeof syncDriveIfConnected === 'function') syncDriveIfConnected();
+      closeResetAnswersModal();
+      showToast('問題だけ未回答に戻しました（学習記録は保持）');
       if (!document.getElementById('studyView').classList.contains('hidden')) {
         resetQuestionAttempt();
         renderStudy();
@@ -7024,7 +7782,18 @@
         b.classList.toggle('active', b.dataset.mode === prefs.mode);
       });
       const info = OMAKASE_MODE_INFO[prefs.mode] || OMAKASE_MODE_INFO.auto;
-      document.getElementById('omakaseInfoIcon').textContent = info.icon;
+      const OMAKASE_MODE_META = {
+        auto:     { color: '#34d399', bg: 'rgba(52,211,153,0.16)', border: 'rgba(52,211,153,0.36)', svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>' },
+        review:   { color: '#fb7185', bg: 'rgba(251,113,133,0.16)', border: 'rgba(251,113,133,0.36)', svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>' },
+        random:   { color: '#38bdf8', bg: 'rgba(56,189,248,0.16)', border: 'rgba(56,189,248,0.36)', svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>' },
+        bookmark: { color: '#fbbf24', bg: 'rgba(251,191,36,0.16)', border: 'rgba(251,191,36,0.36)', svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' }
+      };
+      const _omMeta = OMAKASE_MODE_META[prefs.mode] || OMAKASE_MODE_META.auto;
+      const _omIconEl = document.getElementById('omakaseInfoIcon');
+      _omIconEl.innerHTML = _omMeta.svg;
+      _omIconEl.style.color = _omMeta.color;
+      _omIconEl.style.background = _omMeta.bg;
+      _omIconEl.style.border = '1px solid ' + _omMeta.border;
       document.getElementById('omakaseInfoTitle').textContent = info.title;
       document.getElementById('omakaseInfoDesc').textContent = info.desc;
       document.getElementById('omakaseCountVal').textContent = `${prefs.count}問`;
@@ -7042,33 +7811,40 @@
         counts[s] = (counts[s] || 0) + 1;
       });
       const listEl = document.getElementById('omakaseTagList');
-      const tagColors = { none: '#cbd5e1', review: '#e85d3f', unsure: '#f5c946', learned: '#0bd599', master: '#60a5fa' };
+      const tagColors = { none: '#94a3b8', review: '#f87171', unsure: '#facc15', learned: '#4ade80', master: '#60a5fa' };
+      const tagSvgs = {
+        none:    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+        review:  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        unsure:  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        learned: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+        master:  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>'
+      };
       listEl.innerHTML = OMAKASE_ALL_TAGS.map(k => {
         const meta = STATUS_META[k];
         const on = prefs.tags.includes(k);
         const col = tagColors[k] || meta.textColor;
+        const svg = faceSvg(k).replace('<svg ', '<svg width="20" height="20" ');
         return `
           <div class="custom-sheet-row" data-otag="${k}">
             <div class="custom-sheet-tag-left">
-              <span style="display:inline-flex;color:${col};">${faceSvg(k)}</span>
-              <span class="custom-sheet-label" style="color:${col};">${meta.label}</span>
-              <span class="custom-sheet-count">${counts[k] || 0}問</span>
+              <span class="u-tag-badge" style="color:${col};background:${col}24;border:1px solid ${col}55;">${svg}</span>
+              <span class="custom-sheet-label">${meta.label}</span>
             </div>
+            <span class="u-sheet-count-col tag-col">${counts[k] || 0}問</span>
             <button type="button" class="custom-sheet-toggle" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${meta.label}切替"><span class="custom-sheet-toggle-knob"></span></button>
           </div>
         `;
       }).join('');
       listEl.querySelectorAll('.custom-sheet-row').forEach(row => {
         row.addEventListener('click', () => {
-          const p = loadOmakasePrefs();
           const k = row.dataset.otag;
-          const idx = p.tags.indexOf(k);
-          if (idx >= 0) {
+          const p = loadOmakasePrefs();
+          if (p.tags.includes(k)) {
             if (p.tags.length <= 1) {
               showToast('学習タグは1つ以上選択してください');
               return;
             }
-            p.tags.splice(idx, 1);
+            p.tags = p.tags.filter(x => x !== k);
           } else {
             p.tags.push(k);
           }
@@ -7082,32 +7858,55 @@
     function renderOmakaseThemeModal() {
       const prefs = loadOmakasePrefs();
       const listEl = document.getElementById('omakaseThemeList');
+      const LAW_T = {
+        kenpo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/><path d="M17 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/><path d="M8 21h8"/></svg>',
+        admin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+        civil: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+        comm:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+        basic: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+        life:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        risk:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+        fin:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+        tax:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/></svg>',
+        re:    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+        inh:   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/><path d="M17 13l2-6 2 6a2.5 2.5 0 0 1-4 0z"/></svg>'
+      };
+      const T_META = {
+        life: { c:'#34d399', i:LAW_T.life }, risk: { c:'#fb7185', i:LAW_T.risk }, fin: { c:'#38bdf8', i:LAW_T.fin },
+        tax: { c:'#fbbf24', i:LAW_T.tax }, re: { c:'#a78bfa', i:LAW_T.re }, inh: { c:'#2dd4bf', i:LAW_T.inh },
+        const: { c:'#facc15', i:LAW_T.kenpo }, case: { c:'#60a5fa', i:LAW_T.kenpo },
+        admin1: { c:'#eab308', i:LAW_T.admin }, admin2: { c:'#fbbf24', i:LAW_T.admin }, admin3: { c:'#38bdf8', i:LAW_T.admin }, admin4: { c:'#0ea5e9', i:LAW_T.admin }, local: { c:'#f59e0b', i:LAW_T.admin },
+        civil1: { c:'#818cf8', i:LAW_T.civil }, civil2: { c:'#a78bfa', i:LAW_T.civil },
+        comm: { c:'#facc15', i:LAW_T.comm },
+        basic1: { c:'#38bdf8', i:LAW_T.basic }, basic2: { c:'#60a5fa', i:LAW_T.basic }
+      };
       listEl.innerHTML = SUBJECTS.map(sub => {
         const on = prefs.themes.includes(sub.id);
         const subCount = QUESTIONS.filter(q => q.subject === sub.id).length;
+        const tm = T_META[sub.id] || { c: sub.color || '#38bdf8', i: LAW_T.civil };
         return `
           <div class="custom-sheet-row" data-otheme="${sub.id}">
             <div class="custom-sheet-theme-left">
+              <span class="u-theme-badge" style="color:${tm.c};background:${tm.c}24;border:1px solid ${tm.c}55;">${tm.i}</span>
               <span class="custom-sheet-label">${sub.name}</span>
-              <span class="custom-sheet-count">${subCount}問</span>
             </div>
+            <span class="u-sheet-count-col theme-col">${subCount}問</span>
             <button type="button" class="custom-sheet-toggle" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${sub.name}切替"><span class="custom-sheet-toggle-knob"></span></button>
           </div>
         `;
       }).join('');
       listEl.querySelectorAll('.custom-sheet-row').forEach(row => {
         row.addEventListener('click', () => {
+          const id = row.dataset.otheme;
           const p = loadOmakasePrefs();
-          const k = row.dataset.otheme;
-          const idx = p.themes.indexOf(k);
-          if (idx >= 0) {
+          if (p.themes.includes(id)) {
             if (p.themes.length <= 1) {
               showToast('出題テーマは1つ以上選択してください');
               return;
             }
-            p.themes.splice(idx, 1);
+            p.themes = p.themes.filter(x => x !== id);
           } else {
-            p.themes.push(k);
+            p.themes.push(id);
           }
           saveOmakasePrefs(p);
           renderOmakaseThemeModal();
@@ -7304,6 +8103,66 @@
     // Init
     loadState();
     renderHome();
+  
+    // === v171 UNIFIED MODALS WIRING ===
+    const _popShareBtn = document.getElementById('popShareBtn');
+    const _shareModal = document.getElementById('shareHistoryModal');
+    const openShareModal = () => { if (_shareModal) _shareModal.classList.remove('hidden'); };
+    const closeShareModal = () => { if (_shareModal) _shareModal.classList.add('hidden'); };
+    if (_popShareBtn) _popShareBtn.addEventListener('click', () => { closeSettingsPopover(); openShareModal(); });
+    const _shareCloseX = document.getElementById('shareModalCloseX');
+    const _shareCloseBtn = document.getElementById('shareCloseBtn');
+    if (_shareCloseX) _shareCloseX.addEventListener('click', closeShareModal);
+    if (_shareCloseBtn) _shareCloseBtn.addEventListener('click', closeShareModal);
+    if (_shareModal) _shareModal.addEventListener('click', (e) => { if (e.target.id === 'shareHistoryModal') closeShareModal(); });
+
+    const _goalCloseX = document.getElementById('goalCloseX');
+    if (_goalCloseX) _goalCloseX.addEventListener('click', () => document.getElementById('goalModal').classList.add('hidden'));
+    const _settingsCloseX = document.getElementById('settingsCloseX');
+    if (_settingsCloseX) _settingsCloseX.addEventListener('click', closeSettings);
+
+    const _shareCopyBtn = document.getElementById('shareCopyCodeBtn');
+    if (_shareCopyBtn) _shareCopyBtn.addEventListener('click', () => {
+      const txt = JSON.stringify(buildExportPayload());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('引き継ぎデータをコピーしました')).catch(() => fallbackCopy(txt, '引き継ぎデータをコピーしました'));
+      } else {
+        fallbackCopy(txt, '引き継ぎデータをコピーしました');
+      }
+    });
+    const _shareSaveBtn = document.getElementById('shareSaveJsonBtn');
+    if (_shareSaveBtn) _shareSaveBtn.addEventListener('click', () => {
+      const dl = document.getElementById('downloadJsonBtn');
+      if (dl) { dl.click(); return; }
+      const txt = JSON.stringify(buildExportPayload(), null, 2);
+      const blob = new Blob([txt], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'study_history.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('履歴JSONファイルを保存しました');
+    });
+    const _shareArea = document.getElementById('shareModalJsonArea');
+    const _shareClearBtn = document.getElementById('shareClearBtn');
+    if (_shareClearBtn && _shareArea) _shareClearBtn.addEventListener('click', () => { _shareArea.value = ''; });
+    const _shareImportBtn = document.getElementById('shareImportBtn');
+    if (_shareImportBtn && _shareArea) _shareImportBtn.addEventListener('click', () => {
+      const v = (_shareArea.value || '').trim();
+      if (!v) { showToast('JSONデータを貼り付けてください'); return; }
+      applyImportData(v);
+      closeShareModal();
+    });
+    const _shareFileInput = document.getElementById('shareModalFileInput');
+    if (_shareFileInput) _shareFileInput.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { applyImportData(String(r.result || '')); closeShareModal(); };
+      r.readAsText(f, 'utf-8');
+      e.target.value = '';
+    });
+
   </script>
 </body>
 </html>
