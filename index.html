@@ -199,7 +199,7 @@
 
     .stat-chip .lbl {
       display: block;
-      font-size: 0.64rem;
+      font-size: 11px;
       color: var(--text-sub);
       margin-top: 2px;
       font-weight: 600;
@@ -703,7 +703,7 @@
       align-items: center;
       justify-content: center;
       color: #fff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 900;
       line-height: 1;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
@@ -1573,7 +1573,7 @@
     }
     .an-kpi .k {
       display: block;
-      font-size: 9.9px;
+      font-size: 11px;
       color: var(--text-sub);
       margin-top: 2px;
       font-weight: 700;
@@ -2545,7 +2545,7 @@
     }
 
     .stats-bar-val {
-      font-size: 0.62rem;
+      font-size: 11px;
       font-weight: 800;
       color: #94a3b8;
       font-variant-numeric: tabular-nums;
@@ -2575,7 +2575,7 @@
     .stats-bar-lbl {
       flex: 1;
       text-align: center;
-      font-size: 0.6rem;
+      font-size: 11px;
       font-weight: 700;
       color: #94a3b8;
       line-height: 1.25;
@@ -3510,7 +3510,7 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
@@ -6432,14 +6432,22 @@
       _qTitleEl.textContent = q.title;
       _qTitleEl.style.fontSize = '';
       _qTitleEl.style.letterSpacing = '';
+      _qTitleEl.style.whiteSpace = '';
+      _qTitleEl.style.lineHeight = '';
       requestAnimationFrame(() => {
         let _qfs = 16;
         if (_qTitleEl.scrollWidth > _qTitleEl.clientWidth) {
           _qTitleEl.style.letterSpacing = '-0.03em';
         }
-        while (_qTitleEl.scrollWidth > _qTitleEl.clientWidth && _qfs > 10.5) {
+        while (_qTitleEl.scrollWidth > _qTitleEl.clientWidth && _qfs > 11.5) {
           _qfs = Math.round((_qfs - 0.4) * 10) / 10;
           _qTitleEl.style.fontSize = _qfs + 'px';
+        }
+        if (_qTitleEl.scrollWidth > _qTitleEl.clientWidth) {
+          _qTitleEl.style.whiteSpace = 'normal';
+          _qTitleEl.style.fontSize = '13px';
+          _qTitleEl.style.lineHeight = '1.32';
+          _qTitleEl.style.letterSpacing = '-0.01em';
         }
       });
       document.getElementById('qAccentBar').style.background = meta.color;
@@ -6549,13 +6557,14 @@
           btn.style.paddingRight = '5px';
           btn.style.letterSpacing = '-0.02em';
         }
-        while (btn.scrollWidth > btn.clientWidth && fs > 10) {
+        while (btn.scrollWidth > btn.clientWidth && fs > 11.5) {
           fs -= 0.5;
           btn.style.fontSize = fs + 'px';
         }
         if (btn.scrollWidth > btn.clientWidth) {
           btn.style.whiteSpace = 'normal';
-          btn.style.lineHeight = '1.22';
+          btn.style.fontSize = '12px';
+          btn.style.lineHeight = '1.25';
         }
       });
         grid.querySelectorAll('.choice-btn').forEach(btn => {
