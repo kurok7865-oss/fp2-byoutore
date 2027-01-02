@@ -2683,10 +2683,10 @@
       background: transparent;
       border: none;
       color: #94a3b8;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      padding: 8px 4px;
+      padding: 9px 4px;
       border-radius: 9px;
       cursor: pointer;
       font-family: inherit;
@@ -4383,6 +4383,21 @@
       letter-spacing: -0.015em !important;
     }
 
+    @media (display-mode: standalone) {
+      .omakase-seg-btn {
+        font-size: 14px !important;
+        padding: 10px 5px !important;
+      }
+      .q-title {
+        font-size: 19.5px;
+      }
+      #studyDeckName {
+        font-size: 13px !important;
+      }
+      .meta-pill-btn {
+        font-size: 13px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -6435,17 +6450,19 @@
       _qTitleEl.style.whiteSpace = '';
       _qTitleEl.style.lineHeight = '';
       requestAnimationFrame(() => {
-        let _qfs = 16;
+        const _isSA = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        let _qfs = _isSA ? 19.5 : 16;
+        const _minQfs = _isSA ? 12.5 : 11.5;
         if (_qTitleEl.scrollWidth > _qTitleEl.clientWidth) {
           _qTitleEl.style.letterSpacing = '-0.03em';
         }
-        while (_qTitleEl.scrollWidth > _qTitleEl.clientWidth && _qfs > 11.5) {
+        while (_qTitleEl.scrollWidth > _qTitleEl.clientWidth && _qfs > _minQfs) {
           _qfs = Math.round((_qfs - 0.4) * 10) / 10;
           _qTitleEl.style.fontSize = _qfs + 'px';
         }
         if (_qTitleEl.scrollWidth > _qTitleEl.clientWidth) {
           _qTitleEl.style.whiteSpace = 'normal';
-          _qTitleEl.style.fontSize = '13px';
+          _qTitleEl.style.fontSize = _isSA ? '14.5px' : '13px';
           _qTitleEl.style.lineHeight = '1.32';
           _qTitleEl.style.letterSpacing = '-0.01em';
         }
