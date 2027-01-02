@@ -4457,7 +4457,27 @@
       .res-btn-home, .res-btn-retry { font-size: 15.5px !important; }
       .res-sub-title { font-size: 17px !important; }
     }
-  </style>
+  
+    /* === Full inline-px standalone coverage (zero uncovered small labels/modals) === */
+    @media (display-mode: standalone) {
+      #studyProgress { font-size: 12px !important; padding: 3.5px 8px !important; }
+      .kpi-value small { font-size: 14px !important; }
+      .an-kpi .v small { font-size: 13px !important; }
+      #goalModal label,
+      #goalModal input + div { font-size: 13.5px !important; }
+      #settingsModal button[id$="Trigger"],
+      #resetConfirmBox,
+      #resetConfirmBox button { font-size: 13.5px !important; }
+      #resetAnswersModal h3 { font-size: 19.5px !important; }
+      #resetAnswersModal p,
+      #resetAnswersModal > div > div > div { font-size: 13.5px !important; }
+      #resetAnswersModal button { font-size: 15px !important; }
+      #shareHistoryModal .u-share-card div,
+      #shareHistoryModal .u-share-card span,
+      #shareModalJsonArea { font-size: 13px !important; }
+      #omakaseCountSaveBtn { font-size: 16.5px !important; }
+    }
+</style>
 </head>
 <body>
   <div class="app-shell">
