@@ -4429,9 +4429,13 @@
       .u-btn { font-size: 15.5px !important; height: 48px !important; }
       .u-btn-sm { font-size: 14.5px !important; height: 46px !important; }
 
-      /* セクション見出し・分野カード・実績バー */
+      /* セクション見出し・分野カード・実績バー・進捗率 */
       .u-sec-head h2 { font-size: 17.5px !important; }
-      .u-sub-count { font-size: 13px !important; }
+      .v2-rate-text { font-size: 15.5px !important; }
+      .home-subject-card.u-sub-card { padding: 13px 11px !important; }
+      .u-sub-icon { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+      .u-sub-count { font-size: 14px !important; }
+      .u-sub-name { font-size: 15px; }
       .stats-bar-lbl { font-size: 12.5px !important; }
       .stats-bar-val { font-size: 12.5px !important; }
     }
@@ -5883,15 +5887,18 @@
             </button>`;
         }).join('');
       requestAnimationFrame(() => {
+        const _isSASub = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        const _subBaseFs = _isSASub ? 15 : 12.5;
+        const _subMinFs = _isSASub ? 11.5 : 9.5;
         homeSubGrid.querySelectorAll('.u-sub-name').forEach(el => {
           el.style.fontSize = '';
           el.style.letterSpacing = '';
-          let fs = 12.5;
+          let fs = _subBaseFs;
           el.style.fontSize = fs + 'px';
           if (el.scrollWidth > el.clientWidth) {
             el.style.letterSpacing = '-0.03em';
           }
-          while (el.scrollWidth > el.clientWidth && fs > 9.5) {
+          while (el.scrollWidth > el.clientWidth && fs > _subMinFs) {
             fs -= 0.4;
             el.style.fontSize = fs.toFixed(1) + 'px';
           }
